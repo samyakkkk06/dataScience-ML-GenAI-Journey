@@ -73,9 +73,18 @@ I aim to apply these skills to:
 4. Build projects that solve meaningful problems.
 5. Prioritise clean, reproducible and maintainable code.
 
-## Progress Tracker
+## Learning Progress
 
-**Current Stage:** Python Fundamentals
+- [x] Kaggle — Intro to Programming
+- [x] Kaggle — Python
+- [ ] NumPy Fundamentals
+- [ ] Pandas Fundamentals
+- [ ] Data Visualisation
+- [ ] Statistics for Data Science
+- [ ] Machine Learning Fundamentals
+
+**Current Stage:** Data Science Foundations
+
 
 **Learning Commitment:** Approximately 5 hours per week.
 
