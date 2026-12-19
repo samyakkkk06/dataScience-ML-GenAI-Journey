@@ -33,3 +33,52 @@ print("Total repayment: ".ljust(20), format_currency(total_repayment, 'INR', loc
 print("Total Interest: ".ljust(20), format_currency(total_interest, 'INR', locale='en_IN'))
 print("Interest as percentage of principal", round(interest_as_percentage_of_principal,2), "%")
 print("=========== LOAN SUMMARY ===========")
+
+
+
+def monthly_breakdown(principal_amount, monthly_interest_rate,monthly_emi, number_of_monthly_payments):
+    """Calculate the month-by-month loan repayment schedule."""
+
+    if number_of_monthly_payments <= 0 or number_of_monthly_payments % 1 != 0:
+        raise ValueError("Loan tenure must contain whole months")
+
+    opening_balance = [principal_amount]
+    interest_paid = []
+    principal_repaid = []
+    closing_balance = []
+    i = 0
+
+    while i < number_of_monthly_payments:
+        interest_paid.append(opening_balance[i] * monthly_interest_rate)
+        principal_repaid.append(monthly_emi - interest_paid[i])
+        closing_balance.append(opening_balance[i] - principal_repaid[i])
+        opening_balance.append(closing_balance[i])
+        i += 1
+
+    opening_balance.pop()
+
+    return opening_balance, interest_paid, principal_repaid, closing_balance
+
+
+opening_balance, interest_paid, principal_repaid, closing_balance = monthly_breakdown(principal_amount,monthly_interest_rate,monthly_emi,number_of_monthly_payments)
+
+print("\n========== LOAN AMORTISATION SCHEDULE ==========\n")
+
+print("Month".ljust(10),
+      "Opening Balance".ljust(20),
+      "Interest Paid".ljust(20),
+      "Principal Repaid".ljust(20),
+      "Closing Balance".ljust(20),
+      "Monthly EMI".ljust(20))
+
+print("-" * 100)
+
+for i in range(len(opening_balance)):
+    print(str(i+1).ljust(10),
+          format(opening_balance[i], ".2f").ljust(20),
+          format(interest_paid[i], ".2f").ljust(20),
+          format(principal_repaid[i], ".2f").ljust(20),
+          format(closing_balance[i], ".2f").ljust(20),
+          format(monthly_emi, ".2f").ljust(20))
+
+print("-" * 100)
